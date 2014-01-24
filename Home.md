@@ -1,5 +1,8 @@
 Welcome to the Fitbit.NET wiki!
 
+**NOTE: On 1/24/2014 We added a fix to patched OAuth flow released a few days prior by the Fitbit API team. There is a big update with breaking changes you should upgrade to. **
+See: [https://github.com/aarondcoleman/Fitbit.NET/wiki/Breaking-Change-on-1-24-2014-as-a-result-of-OAuth-update-in-Fitbit-API](https://github.com/aarondcoleman/Fitbit.NET/wiki/Breaking-Change-on-1-24-2014-as-a-result-of-OAuth-update-in-Fitbit-API)
+
 # Getting Started
 
 Download the Solution. It has 4 parts, but the only crucial one is the Fitbit.NET class library.
