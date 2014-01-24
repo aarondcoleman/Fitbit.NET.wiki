@@ -3,9 +3,12 @@ In order to correct the library to be in compliance with the Fitbit API Update (
 ## Web Apps (see SampleWebMVC)
 
 **Authorize step (FitbitController.cs):**
+
 Where previously you did:
 
-`string authUrl = authenticator.GetAuthUrlToken();`
+```csharp
+string authUrl = authenticator.GetAuthUrlToken();
+```
 
 Do this:
 
