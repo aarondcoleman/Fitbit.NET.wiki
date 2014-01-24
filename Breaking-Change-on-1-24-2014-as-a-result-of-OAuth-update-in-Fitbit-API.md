@@ -35,11 +35,12 @@ string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];
 string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];
 
 
-Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,
-ConsumerSecret,
-"http://api.fitbit.com/oauth/request_token",
-"http://api.fitbit.com/oauth/access_token",
-"http://api.fitbit.com/oauth/authorize");
+//create the Authenticator object
+            Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,
+                                                                                    `ConsumerSecret,
+                                                                                    "http://api.fitbit.com/oauth/request_token",
+                                                                                    "http://api.fitbit.com/oauth/access_token",
+                                                                                    "http://api.fitbit.com/oauth/authorize");
 
 AuthCredential credential = authenticator.ProcessApprovedAuthCallback(OAuthToken, OAuthVerifier);
 ```
@@ -49,16 +50,16 @@ Do this:
 ```csharp
 
 RequestToken token = new RequestToken();
-            token.Token = Request.Params["oauth_token"];
-            token.Secret = Session["FitbitRequestTokenSecret"].ToString();
-            token.Verifier = Request.Params["oauth_verifier"];
+token.Token = Request.Params["oauth_token"];
+token.Secret = Session["FitbitRequestTokenSecret"].ToString();
+token.Verifier = Request.Params["oauth_verifier"];
 
-            string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];
-            string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];
+string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];
+string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];
 
-            //this is going to go back to Fitbit one last time (server to server) and get the user's permanent auth credentials
+//this is going to go back to Fitbit one last time (server to server) and get the user's permanent auth credentials
 
-            //create the Authenticator object
+//create the Authenticator object
             Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,
                                                                                     `ConsumerSecret,
                                                                                     "http://api.fitbit.com/oauth/request_token",
