@@ -9,12 +9,14 @@ Where previously you did:
 
 Do this:
 
-```RequestToken token = authenticator.GetRequestToken();
+```
+RequestToken token = authenticator.GetRequestToken();
 Session.Add("FitbitRequestTokenSecret", token.Secret.ToString()); //store this somehow, like in Session as we'll need it after the Callback() action
             
 //note: at this point the RequestToken object only has the Token and Secret properties supplied. Verifier happens later.
 
-string authUrl = authenticator.GenerateAuthUrlFromRequestToken(token, true);```
+string authUrl = authenticator.GenerateAuthUrlFromRequestToken(token, true);
+```
 
 **After user authenticates and Callback (FitbitController.cs)**
 
