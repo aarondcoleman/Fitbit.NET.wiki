@@ -71,6 +71,28 @@ Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKe
 AuthCredential credential = authenticator.ProcessApprovedAuthCallback(token);
 ```
 
-**Desktop Apps**
+## Desktop Apps
 
-Where previously you did:
+**Authentication step (Main() in Program.cs)**
+
+Where previously you did :
+
+```csharp
+var a = new Authenticator(consumerKey, consumerSecret,requestTokenUrl,accessTokenUrl,authorizeUrl);
+var url = a.GetAuthUrlToken();
+
+Process.Start(url);
+```
+
+Do this:
+```csharp
+var a = new Authenticator(consumerKey, consumerSecret,requestTokenUrl,accessTokenUrl,authorizeUrl);
+
+RequestToken token = a.GetRequestToken();
+
+var url = a.GenerateAuthUrlFromRequestToken(token, false);
+
+Process.Start(url);
+
+```
+
