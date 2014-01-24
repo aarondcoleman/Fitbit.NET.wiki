@@ -9,9 +9,11 @@ Where previously you did:
 
 Do this:
 
-```
+```csharp
 RequestToken token = authenticator.GetRequestToken();
-Session.Add("FitbitRequestTokenSecret", token.Secret.ToString()); //store this somehow, like in Session as we'll need it after the Callback() action
+
+//store this somehow, like in Session as we'll need it after the Callback() action
+Session.Add("FitbitRequestTokenSecret", token.Secret.ToString()); 
             
 //note: at this point the RequestToken object only has the Token and Secret properties supplied. Verifier happens later.
 
