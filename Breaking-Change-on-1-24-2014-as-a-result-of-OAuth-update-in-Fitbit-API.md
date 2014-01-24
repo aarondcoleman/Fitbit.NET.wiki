@@ -2,7 +2,7 @@ In order to correct the library to be in compliance with the Fitbit API Update (
 
 ## Web Apps (see SampleWebMVC)
 
-**Authorize step (FitbitController.cs):**
+**Authorize step (Authrorize() in FitbitController.cs):**
 
 Where previously you did:
 
@@ -23,50 +23,52 @@ Session.Add("FitbitRequestTokenSecret", token.Secret.ToString());
 string authUrl = authenticator.GenerateAuthUrlFromRequestToken(token, true);
 ```
 
-**After user authenticates and Callback (FitbitController.cs)**
+**After user authenticates and Callback (Callback() in FitbitController.cs)**
 
 Where previously you did:
 
-`string OAuthToken = Request.Params["oauth_token"];`
-            `string OAuthVerifier = Request.Params["oauth_verifier"];`
+```csharp
+string OAuthToken = Request.Params["oauth_token"];
+string OAuthVerifier = Request.Params["oauth_verifier"];`
 
-            `string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];`
-            `string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];`
+string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];
+string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];
 
-            `//this is going to go back to Fitbit one last time (server to server) and get the user's permanent auth credentials`
 
-            `//create the Authenticator object`
-            `Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,`
-                                                                                    `ConsumerSecret,`
-                                                                                    `"http://api.fitbit.com/oauth/request_token",`
-                                                                                    `"http://api.fitbit.com/oauth/access_token",`
-                                                                                    `"http://api.fitbit.com/oauth/authorize");`
-            `//execute the Authenticator request to Fitbit`
-            `AuthCredential credential = authenticator.ProcessApprovedAuthCallback(OAuthToken, OAuthVerifier);`
+Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,
+ConsumerSecret,
+"http://api.fitbit.com/oauth/request_token",
+"http://api.fitbit.com/oauth/access_token",
+"http://api.fitbit.com/oauth/authorize");
+
+AuthCredential credential = authenticator.ProcessApprovedAuthCallback(OAuthToken, OAuthVerifier);
+```
 
 Do this:
 
- `RequestToken token = new RequestToken();`
-            `token.Token = Request.Params["oauth_token"];`
-            `token.Secret = Session["FitbitRequestTokenSecret"].ToString();`
-            `token.Verifier = Request.Params["oauth_verifier"];`
+```csharp
 
-            `string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];`
-            `string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];`
+RequestToken token = new RequestToken();
+            token.Token = Request.Params["oauth_token"];
+            token.Secret = Session["FitbitRequestTokenSecret"].ToString();
+            token.Verifier = Request.Params["oauth_verifier"];
 
-            `//this is going to go back to Fitbit one last time (server to server) and get the user's permanent auth credentials`
+            string ConsumerKey = ConfigurationManager.AppSettings["FitbitConsumerKey"];
+            string ConsumerSecret = ConfigurationManager.AppSettings["FitbitConsumerSecret"];
 
-            `//create the Authenticator object`
-            `Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,`
-                                                                                    `ConsumerSecret,`
-                                                                                    `"http://api.fitbit.com/oauth/request_token",`
-                                                                                    `"http://api.fitbit.com/oauth/access_token",`
-                                                                                    `"http://api.fitbit.com/oauth/authorize");`
+            //this is going to go back to Fitbit one last time (server to server) and get the user's permanent auth credentials
+
+            //create the Authenticator object
+            Fitbit.Api.Authenticator authenticator = new Fitbit.Api.Authenticator(ConsumerKey,
+                                                                                    `ConsumerSecret,
+                                                                                    "http://api.fitbit.com/oauth/request_token",
+                                                                                    "http://api.fitbit.com/oauth/access_token",
+                                                                                    "http://api.fitbit.com/oauth/authorize");
 
 
-            `//execute the Authenticator request to Fitbit`
-            `AuthCredential credential = authenticator.ProcessApprovedAuthCallback(token);`
-
+//execute the Authenticator request to Fitbit
+AuthCredential credential = authenticator.ProcessApprovedAuthCallback(token);
+```
 
 **Desktop Apps**
 
