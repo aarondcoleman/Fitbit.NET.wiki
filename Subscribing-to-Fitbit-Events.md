@@ -51,15 +51,15 @@ public ActionResult SubscriptionData()
 Alternatively, the following is a Web API endpoint signature. In the Fitbit application settings the "subscriber" will have the type "JSON body", everything else is the same.
 
 ```c#
-    public class FitbitSubscriptionController : ApiController
+public class FitbitSubscriptionController : ApiController
+{
+    // POST api/fitbitsubscription
+    public HttpResponseMessage Post([FromBody] JArray updates)
     {
-        // POST api/fitbitsubscription
-        public HttpResponseMessage Post([FromBody] JArray updates)
-        {
-            // Your code here...
-            return msg;
-        }
+        // Your code here...
+        return msg;
     }
+}
 ```
 
 # Establishing a Subscription for a User
